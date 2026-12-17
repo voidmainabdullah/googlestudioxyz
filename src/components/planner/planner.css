@@ -1,0 +1,20 @@
+@keyframes kanban-pop {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes kanban-open {
+  from { transform: scaleY(0.7); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes planner-rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.planner-stagger > * { animation: planner-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.planner-stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.planner-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.planner-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.planner-stagger > *:nth-child(5) { animation-delay: 0.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .planner-stagger > * { animation: none; }
+}

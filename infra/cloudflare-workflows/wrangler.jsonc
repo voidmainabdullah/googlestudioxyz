@@ -1,0 +1,8 @@
+{
+  "name": "zedue-genius-workflows",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "workflows": [{ "name": "zedue-execute-plan", "binding": "EXECUTE_PLAN", "class_name": "ExecutePlanWorkflow" }],
+  "vars": { "ZEDUE_BASE_URL": "http://localhost:3000" }
+  // secret: ZEDUE_SERVICE_TOKEN (wrangler secret put), also used to authenticate callers of this Worker
+}

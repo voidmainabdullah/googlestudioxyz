@@ -1,0 +1,714 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the theme class the app puts on <html>, not the operating system */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * GeniCRM design tokens. Dark by default with a matching light theme (html.light), solid colours only, hairline borders, small radii, a single sans family.
+ * Every component reads these tokens through the Tailwind aliases below (bg-app, bg-surface, bg-subtle, border-line,
+ * text-fg, text-muted, bg-primary, ...), so changing a value here restyles the whole product.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* one family everywhere: code and data render in the same sans */
+  --font-mono: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+
+  --shadow-*: initial;
+  --shadow-pop: 0 4px 16px var(--shadow-c);
+}
+
+@theme inline {
+  --color-app: var(--app);
+  --color-side: var(--side);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-st-todo: var(--st-todo);
+  --color-st-progress: var(--st-progress);
+  --color-st-done: var(--st-done);
+  --color-st-todo-bg: var(--st-todo-bg);
+  --color-st-progress-bg: var(--st-progress-bg);
+  --color-st-done-bg: var(--st-done-bg);
+  --color-link: var(--link);
+  --color-accent: var(--link);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-upgrade: var(--upgrade);
+}
+
+:root {
+  /* dark: #222224 canvas, #29292c sidebar and raised surfaces, #38383d hairline borders, a purple accent for active states */
+  --app: #222224;
+  --side: #29292c;
+  --surface: #29292c;
+  --subtle: #303034;
+  --line: #38383d;
+  --line-strong: #4a4a50;
+  --fg: #ececee;
+  --muted: #9a9aa2;
+  --muted-2: #7d7d85;
+  --primary: #6d5ef0;
+  --primary-strong: #5b4de0;
+  --primary-soft: rgb(109 94 240 / 0.16);
+  --link: #a99dff;
+  --success: #3fb97a;
+  --warning: #d9a441;
+  --danger: #ef5b52;
+  --upgrade: #8b6bff;
+  /* board / status colours (pill text on its own tint) */
+  --st-todo: #9a9aa2;
+  --st-progress: #5a9bff;
+  --st-done: #3fb97a;
+  --st-todo-bg: rgb(154 154 162 / 0.16);
+  --st-progress-bg: rgb(90 155 255 / 0.16);
+  --st-done-bg: rgb(63 185 122 / 0.16);
+  --row-y: 0.6rem;
+  --shadow-c: rgb(0 0 0 / 0.35);
+  --fog-opacity: 0.16;
+  --fog-glow: 0.2;
+  --fog-ring: 0.5;
+  --landing-glow: 0.2;
+  --landing-icon-glow: 0.7;
+  --glass: rgb(255 255 255 / 0.04);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --tile-bg: #29292c;
+  --nc-dashboard: #6ea0ff;
+  --nc-modules: #b79cff;
+  --nc-tools: #3ed4ac;
+  --nc-settings: #f2ad63;
+  color-scheme: dark;
+}
+
+/* Light theme: same tokens, light values. Switched by the html class (see stores/themeStore.ts). */
+html.light,
+[data-theme="light"] {
+  --app: #ffffff;
+  --side: #f7f7f9;
+  --surface: #ffffff;
+  --subtle: #f0f0f4;
+  --line: #e4e4ea;
+  --line-strong: #cdcdd6;
+  --fg: #16161a;
+  --muted: #5d5d68;
+  --muted-2: #70707c;
+  --primary: #5b4de0;
+  --primary-strong: #4a3dc9;
+  --primary-soft: rgb(91 77 224 / 0.11);
+  --link: #4a3dc9;
+  --success: #1e8e5a;
+  --warning: #a5700f;
+  --danger: #d93025;
+  --upgrade: #6a3de8;
+  --st-todo: #5d5d68;
+  --st-progress: #2563d6;
+  --st-done: #1e8e5a;
+  --st-todo-bg: rgb(93 93 104 / 0.12);
+  --st-progress-bg: rgb(37 99 214 / 0.12);
+  --st-done-bg: rgb(30 142 90 / 0.13);
+  --shadow-c: rgb(17 24 39 / 0.12);
+  --fog-opacity: 0.13;
+  --fog-glow: 0.16;
+  --fog-ring: 0.55;
+  --landing-glow: 0.16;
+  --landing-icon-glow: 0.45;
+  --glass: rgb(0 0 0 / 0.025);
+  --glass-line: rgb(0 0 0 / 0.1);
+  --tile-bg: #ffffff;
+  --nc-dashboard: #2f6be0;
+  --nc-modules: #7a52e0;
+  --nc-tools: #0f9f78;
+  --nc-settings: #d4730f;
+  color-scheme: light;
+}
+
+[data-density="compact"] {
+  --row-y: 0.3rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html {
+  background: var(--app);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--app);
+  color: var(--fg);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea,
+pre,
+code,
+kbd,
+samp {
+  font-family: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* text fields never change their border or draw a ring when clicked */
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* text that settles in out of a blur, used for the AI's progress lines */
+@keyframes blur-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(2px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.blur-in { animation: blur-in 0.7s ease-out both; }
+@keyframes blur-pulse {
+  0%, 100% { filter: blur(0); opacity: 1; }
+  50% { filter: blur(1.5px); opacity: 0.6; }
+}
+.blur-pulse { animation: blur-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .blur-in, .blur-pulse { animation: none; }
+}
+
+.skeleton {
+  background: var(--subtle);
+  border-radius: 8px;
+  animation: pulse-flat 1.4s ease-in-out infinite;
+}
+@keyframes pulse-flat {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop-in {
+  animation: pop-in 0.12s ease-out;
+}
+
+/*
+ * Shared motion for the custom controls (select, date pickers, menus, dialogs): a short fade and scale, a bottom sheet on narrow
+ * screens, and nothing at all for people who ask the system for reduced motion.
+ */
+@keyframes ui-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-sheet {
+  from { opacity: 0.6; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ui-pop { animation: ui-pop 0.14s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: top center; }
+.ui-pop-up { transform-origin: bottom center; }
+.ui-sheet { animation: ui-sheet 0.16s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ui-fade { animation: ui-fade 0.14s ease-out; }
+/* dialogs: slide up as a sheet on phones, fade and scale in from the screen's middle everywhere else */
+.ui-dialog { animation: ui-sheet 0.16s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (min-width: 640px) {
+  .ui-dialog { animation: ui-pop 0.14s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-pop, .ui-sheet, .ui-fade, .ui-dialog, .pop-in, .slide-in-right, .slide-in-left { animation: none !important; }
+  .ui-motion { transition: none !important; }
+}
+
+/* themed scrollbars, light and dark: thin, quiet, and they follow the theme tokens everywhere (not only in .scroll-thin) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-2);
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* number fields use our own stepper: the browser's spin buttons are hidden */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.slide-in-right {
+  animation: slide-in-right 0.16s ease-out;
+}
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.slide-in-left {
+  animation: slide-in-left 0.18s ease-out;
+}
+
+/* indeterminate progress bar of an attached file that is being read */
+@keyframes geni-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-status='reading'] .animate-\[geni-slide_1\.1s_ease-in-out_infinite\] {
+    animation: none;
+  }
+}
+
+/* data flow lines: a subtle dash that travels from source to target */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.flow-line-anim {
+  stroke-dasharray: 7 7;
+  animation: flow-dash 1.6s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line-anim {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* tiny muted uppercase section label (sidebar groups, panel headings) */
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* a flat video well: the preview panel shows this and nothing else while there is nothing to preview */
+.video-well {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+.video-well > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* the animated CRM card: cursor glides in and clicks, then the selection box appears */
+.crm-cursor {
+  overflow: visible;
+  transform: translate3d(300px, 0, 0) scale(1);
+  transform-origin: center center;
+  transform-box: fill-box;
+  animation: crm-cursor 5s ease infinite alternate;
+}
+@keyframes crm-cursor {
+  0% { opacity: 0; transform: translate3d(300px, 0, 0) scale(1); }
+  30% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  60% { opacity: 1; transform: translate3d(-200px, -200px, 0) scale(1); }
+  65% { opacity: 1; transform: translate3d(-200px, -200px, 0) scale(0.95); }
+  70% { opacity: 1; transform: translate3d(-200px, -200px, 0) scale(1); }
+  100% { opacity: 1; transform: translate3d(-300px, -50px, 0) scale(1); }
+}
+.crm-box {
+  opacity: 0;
+  animation: crm-box 5s ease infinite alternate;
+}
+@keyframes crm-box {
+  0%, 60% { opacity: 0; }
+  65%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crm-cursor, .crm-box { animation: none; opacity: 1; transform: none; }
+}
+
+/* things settle in: rise from below out of a blur; lists and grids do it one after another */
+@keyframes rise-in {
+  from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.rise-in { animation: rise-in 0.55s ease-out both; }
+.stagger > * { animation: rise-in 0.55s ease-out both; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.stagger > *:nth-child(5) { animation-delay: 0.24s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger > *:nth-child(7) { animation-delay: 0.36s; }
+.stagger > *:nth-child(n + 8) { animation-delay: 0.42s; }
+/* an error line blurs in and gives one small shake so it is noticed */
+@keyframes shake-once {
+  0% { opacity: 0; filter: blur(8px); transform: translateX(0); }
+  30% { opacity: 1; filter: blur(0); transform: translateX(-5px); }
+  50% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+.shake-once { animation: shake-once 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .stagger > *, .shake-once { animation: none; }
+}
+
+/* GeniCRM fog: a faint, wide, soft haze under the top navigation */
+.nav-fog {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  height: 190px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+.nav-fog-blob {
+  position: absolute;
+  top: -110px;
+  width: 58%;
+  height: 230px;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: var(--fog-opacity);
+  will-change: transform;
+}
+.nav-fog-a { left: -12%; background: #3b5bff; animation: fog-drift-a 24s ease-in-out infinite alternate; }
+.nav-fog-b { left: 24%; background: #ff2fa3; animation: fog-drift-b 30s ease-in-out infinite alternate; }
+.nav-fog-c { left: 56%; background: #ff8a1f; animation: fog-drift-c 27s ease-in-out infinite alternate; }
+@keyframes fog-drift-a { from { transform: translate3d(-6%, 0, 0) scale(1); } to { transform: translate3d(28%, 18px, 0) scale(1.15); } }
+@keyframes fog-drift-b { from { transform: translate3d(10%, 8px, 0) scale(1.1); } to { transform: translate3d(-24%, -6px, 0) scale(0.95); } }
+@keyframes fog-drift-c { from { transform: translate3d(8%, 0, 0) scale(0.95); } to { transform: translate3d(-30%, 16px, 0) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .nav-fog-blob { animation: none; } }
+
+/* ---- Genius AI ------------------------------------------------------------------------------------------------- */
+
+/* the message box is fixed to the bottom of the chat; a soft shadow on its top edge separates it from the messages */
+.composer-dock::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--shadow-c), transparent);
+}
+
+/* the empty screen's input: a slow conic-gradient outline with a soft, blurred glow behind it (blue, pink, orange) */
+@property --fog-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes fog-spin {
+  to { --fog-angle: 360deg; }
+}
+.fog-input {
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  padding: 1px;
+  background: conic-gradient(from var(--fog-angle), rgb(59 91 255 / var(--fog-ring)), rgb(255 47 163 / var(--fog-ring)), rgb(255 138 31 / var(--fog-ring)), rgb(59 91 255 / var(--fog-ring)));
+  animation: fog-spin 22s linear infinite;
+}
+.fog-input::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: 34px;
+  filter: blur(44px);
+  opacity: var(--fog-glow);
+  animation: fog-spin 22s linear infinite;
+}
+.fog-input > * { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .fog-input, .fog-input::before { animation: none; }
+}
+
+/* the preview's working line: gradient text that clears out of a blur, with a slow, gentle drift of colour */
+@keyframes gen-in {
+  from { opacity: 0; filter: blur(12px); transform: translateY(4px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes gen-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.gen-text {
+  display: inline-block;
+  background: linear-gradient(100deg, var(--gen-a, #8ab4f8) 0%, var(--gen-b, #c58af9) 35%, var(--gen-c, #ff7eb6) 65%, var(--gen-d, #ffb36b) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gen-in 0.9s ease-out both, gen-drift 9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gen-text { animation: none; }
+}
+
+html.light { --gen-a: #d8652f; --gen-b: #8a3fe0; --gen-c: #d6307f; --gen-d: #d9700f; }
+
+/*
+ * Genius Studio entry points (sidebar, top bar, collapsed rail, floating launcher).
+ * No filled gradient: a dark surface, a hairline border, a soft blurred gradient glow behind it, gradient text only,
+ * and a small dark tile holding a white sparkle over blurred blue / pink / orange light.
+ */
+.gs-btn { position: relative; display: block; border-radius: 12px; color: var(--fg); transition: transform 0.15s ease; }
+.gs-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #3b5bff, #2fff4b 55%, #ff8a1f);
+  filter: blur(8px);
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.gs-btn:hover::before, .gs-btn:focus-visible::before { opacity: 0.55; }
+.gs-btn:active { transform: scale(0.985); }
+.gs-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.gs-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tile-bg);
+  border: 1px solid var(--glass-line);
+}
+.gs-text {
+  position: relative;
+  font-weight: 600;
+  color: #fff;
+}
+/* soft, low-opacity gradient wash sitting behind the text */
+.gs-text::before {
+  content: "";
+  position: absolute;
+  inset: -3px -6px;
+  z-index: -1;
+  border-radius: 8px;
+  background-size: 300% 100%;
+  animation: gs-wash 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes gs-wash { to { background-position: 300% 0; } }
+@media (prefers-reduced-motion: reduce) { .gs-text::before { animation: none; } }
+/* light theme: dark face so the white label stays readable */
+html.light .gs-face { background: #121214; border-color: rgb(0 0 0 / 0.25); }
+.gs-tile {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #7c84f8;
+  color: #fff;
+}
+.gs-tile::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 22% 28%, #6769f8 0, transparent 52%),
+    radial-gradient(circle at 80% 32%, #2f78ff 0, transparent 100%),
+    radial-gradient(circle at 52% 92%, #481fff 0, transparent 52%);
+  filter: blur(6px);
+  opacity: 0.8;
+}
+.gs-tile > svg { position: relative; z-index: 1; }
+
+/* Genius Studio landing: a faint, wide, multi-colour glow that fades out from the very top edge */
+.landing-glow {
+  position: absolute;
+  top: -80px;
+  left: -10%;
+  right: -10%;
+  height: 360px;
+  pointer-events: none;
+  opacity: var(--landing-glow);
+  background:
+    radial-gradient(ellipse 38% 70% at 22% 30%, #0f57f3, transparent 90%),
+    radial-gradient(ellipse 36% 70% at 50% 22%, #ff2fa3, transparent 50%),
+    radial-gradient(ellipse 21% 70% at 80% 30%, #ff8a1f, transparent 90%);
+    
+    
+  filter: blur(70px);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+}
+.landing-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; }
+.landing-icon::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(120 130 255 / 0.55), rgb(255 70 170 / 0.25) 50%, transparent 72%);
+  filter: blur(14px);
+  opacity: var(--landing-icon-glow);
+}
+
+@keyframes rail-in { from { opacity: 0; } to { opacity: 1; } }
+.rail-in { animation: rail-in 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rail-in { animation: none; } }
+
+/* the floating launcher and its panel */
+@keyframes launcher-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.launcher-in { animation: launcher-in 0.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .launcher-in { animation: none; } }
+
+/* a dashboard card the person has picked */
+.card-selectable { cursor: pointer; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+.card-selectable:hover { border-color: var(--line-strong); }
+.card-selected { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 70%, transparent); border-color: transparent !important; }
+
+/* Light theme: black icon tile with a bright, soft multicolour sparkle (sidebar button only) */
+html.light .gs-btn .gs-tile {   background: linear-gradient(135deg, #7c9bff, #2a50f8 50%, #59a1ff);
+ }
+html.light .gs-btn .gs-tile::before { display: none; }
+html.light .gs-btn .gs-tile > svg { opacity: 0; }
+html.light .gs-btn .gs-tile::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  background: #fff;
+  background-size: 200% 200%;
+  animation: gs-wash 6s linear infinite;
+  filter: saturate(1.15) drop-shadow(0 0 3px rgba(245, 243, 244, 0.6));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 2.5c.4 3.9 1.6 5.1 5.5 5.5-3.9.4-5.1 1.6-5.5 5.5-.4-3.9-1.6-5.1-5.5-5.5C8.4 7.6 9.6 6.4 10 2.5Z'/%3E%3Cpath d='M18 12.5c.25 2.4 1 3.1 3.4 3.4-2.4.25-3.1 1-3.4 3.4-.25-2.4-1-3.1-3.4-3.4 2.4-.3 3.1-1 3.4-3.4Z'/%3E%3Cpath d='M7 15c.2 1.7.7 2.2 2.4 2.4C7.7 17.6 7.2 18.1 7 19.8c-.2-1.7-.7-2.2-2.4-2.4C6.3 17.2 6.8 16.7 7 15Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 2.5c.4 3.9 1.6 5.1 5.5 5.5-3.9.4-5.1 1.6-5.5 5.5-.4-3.9-1.6-5.1-5.5-5.5C8.4 7.6 9.6 6.4 10 2.5Z'/%3E%3Cpath d='M18 12.5c.25 2.4 1 3.1 3.4 3.4-2.4.25-3.1 1-3.4 3.4-.25-2.4-1-3.1-3.4-3.4 2.4-.3 3.1-1 3.4-3.4Z'/%3E%3Cpath d='M7 15c.2 1.7.7 2.2 2.4 2.4C7.7 17.6 7.2 18.1 7 19.8c-.2-1.7-.7-2.2-2.4-2.4C6.3 17.2 6.8 16.7 7 15Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: reduce) { html.light .gs-btn .gs-tile::after { animation: none; } }
+
+/* global loading screen: the logo alone, breathing softly */
+@keyframes logo-load { 0%, 100% { transform: scale(0.94); opacity: 0.8; } 50% { transform: scale(1.04); opacity: 1; } }
+.logo-load { display: inline-flex; animation: logo-load 1.6s ease-in-out infinite; filter: drop-shadow(0 8px 24px rgb(99 102 241 / 0.3)); }
+@media (prefers-reduced-motion: reduce) { .logo-load { animation: none; } }
+
+/* Map view: OpenStreetMap tiles are light, so they are inverted to sit naturally in the dark theme */
+html:not(.light) .map-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9); }
